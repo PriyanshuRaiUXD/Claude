@@ -16,6 +16,7 @@ from sklearn.cluster import AgglomerativeClustering
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL = os.path.join(HERE, "data", "models", "spk.onnx")
 WIN, HOP, SR = 2.0, 1.0, 16000
+NAME_SPELLINGS = {"bryan": {"bryan", "brian"}}  # the transcriber spells names inconsistently
 
 def embed_windows(audio, words, threads=2):
     ex = sherpa_onnx.SpeakerEmbeddingExtractor(
@@ -36,7 +37,7 @@ def embed_windows(audio, words, threads=2):
         t += HOP
     return np.array(centers), np.array(embs)
 
-def cluster(embs, threshold=0.75, cap=6000):
+def cluster(embs, threshold=0.6, cap=6000):
     """Group voice fingerprints. For long episodes, cluster a sample then assign the rest."""
     idx = np.arange(len(embs))
     if len(embs) > cap:
@@ -78,7 +79,12 @@ def label_words(words, centers, labels):
 def diarize(transcript_path, wav_path, guest_first_name):
     T = json.load(open(transcript_path)); words = T["words"]
     audio, sr = sf.read(wav_path, dtype="float32"); assert sr == SR
-    centers, embs = embed_windows(audio, words)
+    cache = os.path.join(HERE, "data", "emb", T["id"] + ".npz")
+    if os.path.exists(cache):
+        z = np.load(cache); centers, embs = z["centers"], z["embs"]
+    else:
+        centers, embs = embed_windows(audio, words)
+        os.makedirs(os.path.dirname(cache), exist_ok=True); np.savez(cache, centers=centers, embs=embs)
     labels, conf, sizes = cluster(embs)
     spk = label_words(words, centers, labels)
     dur = {}
@@ -88,7 +94,7 @@ def diarize(transcript_path, wav_path, guest_first_name):
     guest, host = order[0], (order[1] if len(order) > 1 else None)
     said = {k: 0 for k in order}
     for w, s in zip(words, spk):
-        if int(s) in said and re.sub(r"\W", "", w["w"]).lower() == guest_first_name.lower():
+        if int(s) in said and re.sub(r"\W", "", w["w"]).lower() in NAME_SPELLINGS.get(guest_first_name.lower(), {guest_first_name.lower()}):
             said[int(s)] += 1
     name = {guest: "guest", host: "host"}
     for w, s in zip(words, spk):
@@ -109,7 +115,10 @@ if __name__ == "__main__":
     tdir = os.path.join(HERE, "data", "transcripts")
     for f in sorted(os.listdir(tdir)):
         p = os.path.join(tdir, f)
-        if "diarization" in json.load(open(p)) and "--force" not in sys.argv:
+        try:
+            if "diarization" in json.load(open(p)) and "--force" not in sys.argv:
+                continue
+        except ValueError:      # transcript still being written
             continue
         wav = os.path.join(HERE, "data", "audio", f.replace(".json", ".wav"))
         print(f, json.dumps(diarize(p, wav, sys.argv[1] if len(sys.argv) > 1 else "Bryan")), flush=True)
