@@ -38,8 +38,10 @@ def main():
         dia[T["id"]] = (T.get("diarization", {}), T["duration_s"], T["title"])
     eps = sorted(G["episodes"], key=lambda e: e["released"])
     hours = sum(dia[e["episode"]][1] for e in eps) / 3600
-    topics = [t for t in G["topics"] if names.get(t["topic_id"], {}).get("hide") is not True]
-    tname = lambda t: names.get(t["topic_id"], {}).get("name") or t["label"]
+    is_mixed = lambda t: bool(names.get(t["topic_id"], {}).get("mixed"))
+    all_topics = sorted(G["topics"], key=lambda t: (is_mixed(t), -t["episodes"], -t["exchanges"]))
+    topics = [t for t in all_topics if not is_mixed(t)]
+    tname = lambda t: ("Unsorted group: " + t["label"]) if is_mixed(t) else (names.get(t["topic_id"], {}).get("name") or t["label"])
 
     # ---------- episodes table
     ep_rows = ""
@@ -70,7 +72,7 @@ def main():
 
     # ---------- topic detail
     detail = ""
-    for t in topics:
+    for t in all_topics:
         asks = sorted(t["asks"], key=lambda a: (a["year"], a["show"], a["t"]))
         li = "".join(
             f"<li><span class='who'>{esc(a['show'][:26])} {a['year']} · {mmss(a['t'])}</span>"
@@ -171,7 +173,7 @@ ul.asks li {{ display:grid; grid-template-columns:210px 1fr; gap:2px 14px }}
 <div class="tile"><b>{len(eps)}</b>interviews, {eps[0]['released'][:4]}–{eps[-1]['released'][:4]}</div>
 <div class="tile"><b>{hours:.1f}</b>hours of audio transcribed</div>
 <div class="tile"><b>{G['n_exchanges']}</b>question-and-answer exchanges</div>
-<div class="tile"><b>{len(topics)}</b>topic groups</div>
+<div class="tile"><b>{len(topics)}</b>named topic groups</div>
 <div class="tile"><b>{len(G['talking_points'])}</b>talking points heard on 3+ shows</div>
 </div></section>
 

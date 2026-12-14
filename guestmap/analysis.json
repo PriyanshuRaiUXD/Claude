@@ -1,0 +1,218 @@
+{
+ "guest": "Bryan Johnson",
+ "lede": "Every question-and-answer exchange from 14 interview podcasts recorded between 2015 and 2026, grouped by topic, with a measure of how much of each answer he repeats on other shows. Built from the podcast audio only. It shows what has been asked and what is rehearsed. It does not show what audiences responded to.",
+ "topic_names": {
+  "18": {
+   "name": "Living forever and the end goal"
+  },
+  "0": {
+   "name": "Longevity science and who can access it"
+  },
+  "1": {
+   "name": "Cravings, cheat days and vices"
+  },
+  "3": {
+   "name": "Depression, leaving Mormonism, emotional life"
+  },
+  "20": {
+   "name": "What Blueprint is"
+  },
+  "11": {
+   "name": "Religion, the soul and playing God"
+  },
+  "38": {
+   "name": "Don't Die as a philosophy; AI and survival"
+  },
+  "25": {
+   "name": "AI and what comes next"
+  },
+  "30": {
+   "name": "Biological age and results so far"
+  },
+  "8": {
+   "name": "Brain interfaces, Kernel and future technology",
+   "note": "12 of 17 exchanges are from the 2015 and 2019 interviews; later hosts in this set rarely ask about it."
+  },
+  "12": {
+   "name": "Money: the Braintree sale and the numbers"
+  },
+  "28": {
+   "name": "Exercise routine"
+  },
+  "47": {
+   "name": "Measurement and the medical team"
+  },
+  "31": {
+   "name": "Sleep"
+  },
+  "16": {
+   "name": "Night-time erections and sexual health"
+  },
+  "5": {
+   "name": "Supplements, pills and testosterone"
+  },
+  "23": {
+   "name": "Entrepreneurship and what it costs"
+  },
+  "44": {
+   "name": "Plasma exchange with his son and father",
+   "note": "Second-highest answer reuse of any topic. The episode with this topic in its title is the Diary Of A CEO one."
+  },
+  "33": {
+   "name": "Childhood and school"
+  },
+  "9": {
+   "name": "Daily routine: meal timing and bedtime"
+  },
+  "39": {
+   "name": "Running Braintree as a manager"
+  },
+  "41": {
+   "name": "Don't Die dinners and community"
+  },
+  "29": {
+   "name": "Odds of dying and the ironic death"
+  },
+  "42": {
+   "name": "Why do this at all; biographies that shaped him"
+  },
+  "46": {
+   "name": "Skin, sunlight and toxins"
+  },
+  "40": {
+   "name": "His father and his children"
+  },
+  "36": {
+   "name": "Exact meals"
+  },
+  "24": {
+   "name": "Sauna and heat therapy"
+  },
+  "4": {
+   "name": "Water, air and microplastics",
+   "note": "Asked on one show only (On Purpose, 2025), with eight exchanges."
+  },
+  "32": {
+   "name": "Vegan diet, protein and foods to avoid"
+  },
+  "22": {
+   "name": "Friends, loneliness and relationships",
+   "note": "Asked on 8 shows; no answer passage matched another show."
+  },
+  "2": {
+   "name": "A day in the life"
+  },
+  "34": {
+   "name": "Other projects, funds and what is next"
+  },
+  "19": {
+   "name": "How he feels now; is he happy"
+  },
+  "10": {
+   "name": "\"Evening Bryan\" and the selves he argues with"
+  },
+  "27": {
+   "name": "Self-destructive habits and the biggest levers"
+  },
+  "17": {
+   "name": "The mind, attention and self-awareness"
+  },
+  "43": {
+   "name": "Dark days"
+  },
+  "6": {
+   "mixed": true
+  },
+  "7": {
+   "mixed": true
+  },
+  "26": {
+   "mixed": true
+  },
+  "21": {
+   "mixed": true
+  },
+  "14": {
+   "mixed": true
+  },
+  "13": {
+   "mixed": true
+  },
+  "15": {
+   "mixed": true
+  },
+  "45": {
+   "mixed": true
+  },
+  "37": {
+   "mixed": true
+  },
+  "35": {
+   "mixed": true
+  }
+ },
+ "measured": [
+  "Who is speaking: the guest's voice matches itself across all 14 shows at 0.84 to 0.96, against at most 0.48 for any host's voice.",
+  "Exchange boundaries, question and answer length, follow-up rate, host talk share, pauses and speech rate, from word-level timings.",
+  "Answer reuse: share of answer passages with a close match in meaning on another show (cut-off 0.85).",
+  "Which shows asked about which topic group."
+ ],
+ "not_measured": [
+  "Audience response of any kind: replay peaks, comment timestamps, clips and Shorts, views against channel size. YouTube blocks automated access and its terms prohibit it; the official API does not expose captions or the replay graph for other people's videos.",
+  "So the brief's question of which exchanges produced standout moments is unanswered here.",
+  "Pitch, laughter, camera cuts, framing and on-screen text. Audio-only sources; pitch and laughter were not extracted in this pass."
+ ],
+ "assumed": [
+  "Topic names are written by the analyst after reading the grouped questions. 10 of 48 groups were too mixed to name and hold 173 of 680 exchanges; they are listed as unsorted.",
+  "Question type (what, why, closed and so on) comes from simple wording rules and is approximate.",
+  "Reuse is a lower bound: only 14 interviews are compared, and the cut-off is strict. An answer with no match here may still be rehearsed elsewhere.",
+  "In a hand check of 24 random exchanges, about 5 had a wrong boundary or a garbled question."
+ ],
+ "reading": [
+  {
+   "title": "Most of what he says is not a repeated passage",
+   "body": "On average 4% of answer passages closely match another show, and 17% of answers contain any matched passage. The rehearsed material is a small set of set-pieces, not the bulk of an interview. The brief's idea of sorting answers into rehearsed and fresh fits less well than expected.",
+   "basis": "535 answers of two or more passages; cut-off 0.85; 15 talking points found on 3 or more shows."
+  },
+  {
+   "title": "The set-pieces are few and easy to name",
+   "body": "Organ ages (heart 37, left ear 64, diaphragm 18), the plasma exchange with his son and father, 'do you want to live tomorrow' as the reply to living forever, firing 'Evening Bryan', Ecuador at 21 and making money by 30, Don't Die as the most played game, and AI as an intelligence we cannot model.",
+   "basis": "Passages matched on 3 to 5 shows each; see the talking-points list."
+  },
+  {
+   "title": "Topics that draw the set-pieces",
+   "body": "Highest reuse: childhood and school (18%), plasma exchange (16%), vegan diet (11%), living forever (10%), biological age (10%). A host asking these gets close to the version other audiences already heard.",
+   "basis": "Mean reuse per topic group; groups have 8 to 22 exchanges each, so differences of a few points are noise."
+  },
+  {
+   "title": "Topics that drew answers heard nowhere else",
+   "body": "Friends and loneliness (asked on 8 shows, 0% reuse), how he feels and whether he is happy (7 shows, 0%), running Braintree as a manager (4 shows, 0%), his father and children (0%), sauna, skin and sunlight, and water and microplastics. Brain interfaces and Kernel were covered in 2015 and 2019 and then largely dropped.",
+   "basis": "Topic groups with no matched passage; the last point from the year split of 17 exchanges."
+  },
+  {
+   "title": "Rehearsed does not mean weak",
+   "body": "The Diary Of A CEO title quotes the plasma exchange and the age of 18, which are two of the most repeated topics here. Publishers appear to pick the rehearsed material for the hook. Whether fresh answers hold an audience better is untested, because no audience data was available.",
+   "basis": "One episode title compared with topic reuse. This is a single observation, not a finding."
+  },
+  {
+   "title": "Same host, three years apart",
+   "body": "Modern Wisdom in 2023: 42 exchanges, median question 100 words, 14% follow-ups. Modern Wisdom in 2026: 84 exchanges, median question 31 words, 37% follow-ups. Shorter questions and more follow-ups in the later interview.",
+   "basis": "Two episodes from one host with one guest. It shows the growth-playbook measurement works; it says nothing yet about why the channel grew."
+  },
+  {
+   "title": "No reliable link between question style and reuse",
+   "body": "Follow-ups drew 3.4% reuse against 4.3% for opening questions, and reuse was slightly higher in the first fifth of an interview (5.0%) than later (3.0 to 4.4%). These gaps are small and untested for significance.",
+   "basis": "145 follow-ups and 390 other answers; no statistical test run."
+  }
+ ],
+ "method": [
+  "Found episodes through Apple's public podcast search: 318 episodes mention the name. Many are commentary about him, and at least one is a different person with the same name. 14 interviews were chosen by hand to span 2015 to 2026, large and small shows, and one repeat host.",
+  "Downloaded each episode's audio from the address the publisher lists in its own podcast feed and transcribed it on this machine with an open speech model (base size). Names and numbers are sometimes mis-heard, for example 'liter' as 'leader'.",
+  "Separated voices with an open speaker-recognition model, then picked the guest as the voice that matches across shows. Co-hosts are kept as hosts; adverts and clips are dropped.",
+  "An exchange is one host prompt plus the guest's reply up to the next host prompt. Short host interjections stay inside the answer.",
+  "Topic groups and answer reuse use an open text-embedding model. Topic groups are automatic; their names are not.",
+  "Nothing on this page is a prediction, so there is nothing to backtest yet. A backtest needs an outcome to predict, and no audience outcome was available.",
+  "Not used: YouTube pages, captions, replay graphs or comments. One YouTube search was run early in the session before the terms were checked; its results are not in this data.",
+  "Timestamps refer to the podcast audio file, which can include inserted adverts, so they will not line up exactly with the video version."
+ ]
+}
