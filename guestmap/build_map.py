@@ -5,7 +5,8 @@ MEASURED here:
     grouped by similarity). Group labels are the most distinctive words, picked automatically.
   - repeat questions: the same ask appearing on different shows (embedding similarity of the ask).
   - recycled meaning share: fraction of an answer's passages (about 30-60 words each) that have a
-    close match in meaning on at least 2 OTHER episodes. High = rehearsed talking point.
+    close match in meaning on at least one OTHER episode. High = rehearsed talking point.
+    A "talking point" is a passage matched on 3 or more episodes in total.
     This measures reuse, not sincerity. The similarity cut-off is a judgement call; sample pairs
     at several cut-offs are saved under "similarity_calibration" so the choice can be checked.
   - verbatim share: fraction of an answer's 5-word sequences also said on other episodes.
@@ -33,7 +34,7 @@ def embed(texts):
     v = np.array(list(m.embed(texts, batch_size=64)), dtype=np.float32)
     return v / np.linalg.norm(v, axis=1, keepdims=True)
 
-def main(repeat_sim=0.75, sem_sim=0.80):
+def main(repeat_sim=0.75, sem_sim=0.85):
     X = json.load(open(os.path.join(D, "exchanges.json")))
     eps = sorted({x["episode"] for x in X})
     # ---- recycled wording -------------------------------------------------
@@ -76,8 +77,8 @@ def main(repeat_sim=0.75, sem_sim=0.80):
     for i, x in enumerate(X):
         mine = np.where(owner == i)[0]
         x["passages"] = int(len(mine))
-        x["recycled_meaning_share"] = round(float((n_other[mine] >= 2).mean()), 3) if len(mine) else None
-        x["passages_heard_elsewhere"] = int((n_other[mine] >= 2).sum())
+        x["recycled_meaning_share"] = round(float((n_other[mine] >= 1).mean()), 3) if len(mine) else None
+        x["passages_heard_elsewhere"] = int((n_other[mine] >= 1).sum())
     calib = []
     for lo in (0.70, 0.75, 0.80, 0.85, 0.90):
         idx = np.where((best >= lo) & (best < lo + 0.05))[0]
@@ -87,7 +88,7 @@ def main(repeat_sim=0.75, sem_sim=0.80):
     order = np.argsort(-n_other)
     used_tp = np.zeros(len(chunks), dtype=bool)
     for a in order:
-        if n_other[a] < 3 or used_tp[a]: continue
+        if n_other[a] < 2 or used_tp[a]: continue
         fam = np.where(SC[a] >= sem_sim)[0]; used_tp[fam] = True
         talking_points.append({"passage": chunks[a][:320], "episodes": int(len(set(ep_of[fam]))),
                                "shows": sorted({X[owner[j]]["show"] + " " + X[owner[j]]["released"][:4] for j in fam})})
